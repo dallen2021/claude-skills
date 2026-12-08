@@ -1,6 +1,6 @@
 ---
 name: lean-usage
-description: Daniel's usage-efficiency rules for every Claude Code session on every machine — which model each subagent gets (coordinators on Opus 5.5 high), chosen by task with a cheaper model only when quality doesn't obviously drop (Opus 5.5 medium for code, UI and VFX; Codex GPT-6.2 Astra high for 3D builds, then Gemini 4 Carbon, and Gemini 4 Hydrogen for reading and retrieval as Clearboard role agents, with Opus 5.5 medium and Sonnet 5.5 where those can't run or for built-in Claude subagents; no Fable for now), when to let long-term sessions work instead of subagents, keeping context small, compacting early, and ending long sessions. Use before spawning any subagent, planning parallel work, starting a long or multi-step task, reviewing screenshots/images, or when usage or limits come up.
+description: Daniel's usage-efficiency rules for every Claude Code session on every machine — which model each subagent gets (coordinators on Opus 5.5 high; Clearboard role agents follow Clearboard's model table, Daniel q_51350d4f127b43ab; built-in Claude subagents use Sonnet 5.5 medium for retrieval, Sonnet 5.5 xhigh for 3D and builds, Sonnet 5.5 high for code, and Opus 5.5 medium for the rest; no Fable for now), when to let long-term sessions work instead of subagents, keeping context small, Clearboard's 150k roll-over, and ending long sessions. Use before spawning any subagent, planning parallel work, starting a long or multi-step task, reviewing screenshots/images, or when usage or limits come up.
 ---
 
 # Lean usage
@@ -9,27 +9,20 @@ Daniel hit his session limit on 2026-10-21. The usage panel showed 92% of usage 
 sessions and from turns above 150k context, and 74% from sessions active 8+ hours. These rules exist to cut that.
 Quality still comes first: spend where it buys quality and nowhere else.
 
-## 1. Pick the model by task (Daniel, 2026-10-29, 2026-10-31, 2026-11-10, 2026-11-13 and 2026-11-17)
+## 1. Pick the model by task (Daniel, q_51350d4f127b43ab)
 
 Set `model` explicitly on every Agent call and every role agent. Choose by the task, never by cost alone: use a cheaper
 model only where there would be no obvious decline in quality. There is no global default model for subagents, so
 always set one.
 
-| Work | Model |
-|---|---|
-| The main session and any coordinator session (Workspace and Project); design decisions; hard reasoning | Opus 5.5, high effort |
-| Code, small or big: features, fixes, tests, scripts, architecture, debugging an unclear failure | Opus 5.5, medium effort; high only when the coordinator judges the task needs it |
-| UI and visual work: Roblox UI, web heroes, screens, judging screenshots or contact sheets | Opus 5.5, medium effort |
-| VFX | Opus 5.5, medium effort |
-| 3D builds (Roblox, Unity, Blender) | Codex GPT-6.2 Astra, high (Clearboard role agent, provider `codex`, model `gpt-6.2-astra`, effort `high`) |
-| Reading a lot of files, retrieval, searches, doc lookups, gathering context for memory | Gemini 4 Hydrogen, medium (`gemini-4-hydrogen-medium`); low for a quick lookup |
-
-- **Fable 5.2:** no role for now. **Codex:** 3D builds, otherwise only when Daniel names it. Sonnet 5.5 and Haiku are replaced by Hydrogen.
-- **Where Codex can't run** (not installed or signed in on that computer, or at its limit): 3D runs on Gemini 4 Carbon, medium (provider `gemini`, slug `gemini-4-carbon-medium`), and where neither runs on Opus 5.5 medium. Clearboard doesn't move a Codex agent by itself: pick the fallback when you start the agent, or retire one at its limit and start it again under its name on Gemini.
-- **Where Gemini can't run** (no agy signed in on that computer, Gemini's bucket at its limit, or a 3D agent on a PC, where Gemini can't run shell commands such as Blender yet): a Gemini 3D agent runs on Opus 5.5 medium and retrieval on Sonnet 5.5, until Gemini is there or resets. Clearboard does this by itself and says so.
-- **Built-in subagents** in a plain Claude Code session (the Agent tool) can only be Claude: retrieval and searches on Sonnet 5.5, 3D, UI, VFX and code on Opus 5.5 medium. Never Haiku for a task that edits anything, decides something or judges quality.
-
-Evidence: Clearboard's `docs/design/bakeoff.md` and `docs/design/model-trials.md` (Daniel, q_6dcce6e0ef8d4957, q_580e9db0e36e4be8, q_e08b390e510945ff, q_99676d31f1ac47c0).
+- **Clearboard role agents and coordinators:** follow the single model table in Clearboard's hosted prompt and `docs/spec/sessions.md` (Daniel, `q_51350d4f127b43ab`). Coordinators (Workspace and Project) stay on Opus 5.5 at high effort. Clearboard handles stand-ins automatically when Gemini or Codex cannot run.
+- **Built-in subagents** in a plain Claude Code session (the Agent tool) can only be Claude:
+  - Reading many files, retrieval and searches: Sonnet 5.5, medium
+  - 3D and builds: Sonnet 5.5, xhigh
+  - Code: Sonnet 5.5, high
+  - Everything else (UI, visual work, audits, reviews): Opus 5.5, medium
+  - Never Haiku for a task that edits anything, decides something or judges quality.
+- **No Fable 5.2 for now.**
 
 If an agent is already running on the "wrong" model, let it finish rather than restarting it.
 
@@ -54,10 +47,10 @@ Quality comes first, cost second. Each subagent re-reads files and carries its o
 - While iterating, run only the checks for what you changed (the project's targeted check command, or the one test file); run the full suite once, before you report or hand off.
 - Put long findings in files (notes folder, memory) and pass paths, not pastes.
 
-## 4. Compact early, end long sessions
+## 4. Roll over early, end long sessions
 
-- Auto-compact is set to trigger around 400k (`autoCompactWindow`). Also compact by hand at natural breakpoints: after a task lands, before switching topics.
-- Start a fresh session when the task changes, or when a session has run for many hours or is nearing the ~400k compaction point. Before ending it, write a handoff memory (state, decisions, open items) so the new session starts from that instead of a long history.
+- Clearboard rolls hosted sessions over to a fresh session at 150k tokens of context. Keep working notes in `.scratch/` as you go so a roll-over loses nothing.
+- In non-hosted sessions, compact by hand at natural breakpoints (after a task lands, before switching topics), and start a fresh session when the task changes or after many hours. Before ending a session, write a handoff memory (state, decisions, open items) so the new session starts from that instead of a long history.
 - Long-running coordinator/loop sessions are the most expensive kind. Make sure they are intentional, keep their turns short, and restart them from a handoff at least daily.
 
 ## 5. No hung background tasks
