@@ -6,6 +6,7 @@ Daniel's personal agent skills, shared across his computers and usable from both
 |---|---|
 | `lean-usage` | Usage-efficiency rules: model per subagent, fewer subagents, small context, early compaction, time-limited waits. |
 | `web-guidance` | Google Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) for HTML, CSS and client-side JS (Claude Code). Pinned to 1.0.0 and checked against its checksum, run locally, its usage reporting off. Apache-2.0 (`plugins/web-guidance/LICENSE-modern-web-guidance`). |
+| `depth-to-3d` | One image plus its Nano Banana depth and normal maps into Blender, headless: parallax-occlusion materials, or a 2.5D scene mesh good within about ±5° of the original camera. Ports [playbanana3](https://github.com/xikhar/playbanana3)'s scene code (MIT, `plugins/depth-to-3d/skills/depth-to-3d/LICENSE-playbanana3`). |
 
 ## Set up or update a computer (paste this to your agent)
 
@@ -42,6 +43,7 @@ Each machine picks it up the next time the block is pasted.
 claude plugin marketplace add dallen2021/claude-skills
 claude plugin install lean-usage@daniel-skills --scope user
 claude plugin install web-guidance@daniel-skills --scope user
+claude plugin install depth-to-3d@daniel-skills --scope user
 ```
 
 `setup/manifest.json` lists the settings and the `CLAUDE.md` line.

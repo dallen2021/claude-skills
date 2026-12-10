@@ -13,6 +13,11 @@
       "name": "web-guidance",
       "source": "./plugins/web-guidance",
       "description": "Google Chrome's Modern Web Guidance for HTML, CSS and client-side JS, pinned to 1.0.0, run locally, usage reporting off."
+    },
+    {
+      "name": "depth-to-3d",
+      "source": "./plugins/depth-to-3d",
+      "description": "One image plus its Nano Banana depth and normal maps into Blender: parallax materials, or a 2.5D scene good within about 5 degrees of the original camera."
     }
   ]
 }

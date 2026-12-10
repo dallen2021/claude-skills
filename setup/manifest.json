@@ -41,6 +41,15 @@
         "claude": "- Web work: for HTML, CSS or client-side JS, run the `modern-web-guidance` skill first (search, then retrieve). It is pinned; never run it with `npx` or `@latest`."
       },
       "note": "Claude Code only. On Codex, Clearboard writes its own pinned copy to ~/.agents/skills/modern-web-guidance, so skip this plugin there. Its first run downloads modern-web-guidance 1.0.0 once (checked against a fixed sha512) into ~/.cache/claude-skills (on Windows %LOCALAPPDATA%\\claude-skills); it needs node on PATH."
+    },
+    {
+      "name": "depth-to-3d",
+      "skills": [
+        "depth-to-3d"
+      ],
+      "settings": {},
+      "instructions": {},
+      "note": "No settings or instruction line: agents find it by its description. It needs Blender 5.x on the machine (it runs inside Blender's own Python, NumPy included); its maps come from Clearboard's generate on route gemini."
     }
   ]
 }
