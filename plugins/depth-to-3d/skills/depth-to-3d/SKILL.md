@@ -89,6 +89,28 @@ vertices, the material mixes photo-lit and relit, and a points version hides beh
 - `NAME_relit.png`: the scene lit by its own light, not the photo's;
 - `NAME_points.png`: the point cloud.
 
+## Show the parallax (sweep video)
+
+Stills can't show parallax, so `sweep.py` (beside this file) renders a looping camera sweep of a `.blend`
+that `depthstage.py` wrote:
+
+```sh
+blender -b <output folder>/wall.blend --python "<skill dir>/sweep.py" -- \
+  --mode material --out <frames folder> --mp4 <output folder>/wall_parallax.mp4
+
+blender -b <output folder>/room.blend --python "<skill dir>/sweep.py" -- \
+  --mode scene --out <frames folder> --mp4 <output folder>/room_parallax.mp4
+```
+
+- **Materials** swing ±30° around the plane (`--amp 32` by default) while the camera's height bobs, so
+  the relief shifts and hides itself. Only the plane's outer edge stays flat.
+- **Scenes** sway ±3° around the original view (`--amp 3`), cropped in a little (`--zoom 1.18`) so the
+  empty frame edges stay out of shot. This gives the "parallax photo" effect. Much past 3°, gaps open
+  at the edges and behind near objects.
+- It writes one PNG per frame to `--out`, 150 frames at 30 fps (5 s) and 1280x720 by default
+  (`--frames`, `--fps`, `--res`, `--samples`). With `--mp4` and `ffmpeg` on PATH, it also encodes an
+  H.264 MP4; without ffmpeg, you get the frames only. Rendering takes about 1 s per frame.
+
 ## Reading the log
 
 - `hilbert: X% off-path`: colours that don't sit on the depth rainbow. Above a few percent, the depth
