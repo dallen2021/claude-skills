@@ -1,0 +1,6 @@
+{
+  "name": "depth-to-3d",
+  "description": "Turn one image plus its Nano Banana depth and normal maps into Blender: parallax-occlusion materials, or a 2.5D scene mesh good within about 5 degrees of the original camera.",
+  "version": "1.0.0",
+  "author": { "name": "dallen2021" }
+}
