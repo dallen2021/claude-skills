@@ -38,7 +38,7 @@
       ],
       "settings": {},
       "instructions": {
-        "claude": "- Web work: for HTML, CSS or client-side JS, run the `modern-web-guidance` skill first (search, then retrieve). It is pinned; never run it with `npx` or `@latest`."
+        "claude": "- Web work: for HTML, CSS or client-side JS, consult the `modern-web-guidance` skill when browser behavior, compatibility or the right approach is uncertain (search, then retrieve). It is pinned; never run it with `npx` or `@latest`."
       },
       "note": "Claude Code only. On Codex, Clearboard writes its own pinned copy to ~/.agents/skills/modern-web-guidance, so skip this plugin there. Its first run downloads modern-web-guidance 1.0.0 once (checked against a fixed sha512) into ~/.cache/claude-skills (on Windows %LOCALAPPDATA%\\claude-skills); it needs node on PATH."
     },
