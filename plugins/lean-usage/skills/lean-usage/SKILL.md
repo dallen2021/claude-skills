@@ -40,7 +40,7 @@ Quality comes first, cost second. Each subagent re-reads files and carries its o
 - At most 2 running at once per session.
 - One agent per batch of related items, not one per item.
 - No forks; a fork copies your whole context. Use fresh agents with short briefs: files/area, what done looks like, constraints.
-- Ask for short reports (≤150 words), with detail written to a notes file instead of pasted back.
+- Ask for concise reports that say how the result was checked and what is blocked.
 - Never poll an agent or another session; wait for the notification.
 
 ## 3. Keep context small
