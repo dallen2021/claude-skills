@@ -11,22 +11,17 @@
         "claude": {
           "file": "~/.claude/settings.json",
           "merge": {
-            "autoCompactWindow": 400000,
-            "env": {
-              "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
-            }
+            "autoCompactWindow": 400000
           }
         },
         "codex": {
           "file": "~/.codex/config.toml",
           "merge": {},
-          "note": "Codex has no auto-compact window or subagent model default to set; the instruction line carries the rules."
+          "note": "Codex has no auto-compact window to set."
         }
       },
-      "instructions": {
-        "claude": "- Usage: follow the `lean-usage` skill. Set an explicit `model` on every subagent by task. Coordinators (Workspace and Project) always run on Opus 5.5 at high effort. Role agents follow the model table in Clearboard's hosted prompt (Daniel, q_51350d4f127b43ab, q_f05b0b40f5b84cbd): Sonnet 5.5 xhigh for 3D, all builds (block builds too), 2D, VFX and video; Gemini 4 Neon for code; Opus 5.5 medium for UI, visual, audits and reviews; Gemini 4 Hydrogen for retrieval; Forge reference images on Gemini, Codex only where Gemini can't; no Fable 5.2 or Gemini 4 Carbon for now. Built-in subagents can only be Claude: retrieval on Sonnet 5.5 medium, 3D and builds on Sonnet 5.5 xhigh, code on Sonnet 5.5 high, the rest on Opus 5.5 medium. Do small jobs inline. At most 2 subagents at once, no forks. Use contact sheets, not piles of screenshots. Time-limit every wait or background command. Compact at breakpoints, and start a fresh session with a handoff memory when the task changes.",
-        "codex": "- Usage: follow the `lean-usage` skill in `~/.codex/skills/lean-usage/`. Read its Claude terms as Codex equivalents: subagents are parallel tasks or agents, Opus/Sonnet/Haiku are your strongest/standard/fastest models, and `/compact` is starting a fresh session with a handoff note. Do small jobs inline. At most 2 parallel agents. Time-limit every wait. Keep context small."
-      }
+      "instructions": {},
+      "note": "No instruction line: agents find it by its description, and Clearboard shows it to the sessions it runs. An older install has a line between the markers: remove it."
     },
     {
       "name": "web-guidance",
@@ -37,10 +32,8 @@
         "claude"
       ],
       "settings": {},
-      "instructions": {
-        "claude": "- Web work: for HTML, CSS or client-side JS, consult the `modern-web-guidance` skill when browser behavior, compatibility or the right approach is uncertain (search, then retrieve). It is pinned; never run it with `npx` or `@latest`."
-      },
-      "note": "Claude Code only. On Codex, Clearboard writes its own pinned copy to ~/.agents/skills/modern-web-guidance, so skip this plugin there. Its first run downloads modern-web-guidance 1.0.0 once (checked against a fixed sha512) into ~/.cache/claude-skills (on Windows %LOCALAPPDATA%\\claude-skills); it needs node on PATH."
+      "instructions": {},
+      "note": "No instruction line: agents find it by its description. An older install has a line between the markers: remove it. Claude Code only. On Codex, Clearboard writes its own pinned copy to ~/.agents/skills/modern-web-guidance, so skip this plugin there. Its first run downloads modern-web-guidance 1.0.0 once (checked against a fixed sha512) into ~/.cache/claude-skills (on Windows %LOCALAPPDATA%\\claude-skills); it needs node on PATH."
     },
     {
       "name": "depth-to-3d",

@@ -4,7 +4,7 @@ Daniel's personal agent skills, shared across his computers and usable from both
 
 | Plugin | What it does |
 |---|---|
-| `lean-usage` | Usage-efficiency rules: model per subagent, fewer subagents, small context, early compaction, time-limited waits. |
+| `lean-usage` | Usage-efficiency rules: subagent models outside Clearboard, when to delegate, small context, time-limited waits. |
 | `web-guidance` | Google Chrome's [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) for HTML, CSS and client-side JS (Claude Code). Pinned to 1.0.0 and checked against its checksum, run locally, its usage reporting off. Apache-2.0 (`plugins/web-guidance/LICENSE-modern-web-guidance`). |
 | `depth-to-3d` | One image plus its Nano Banana depth and normal maps into Blender, headless: parallax-occlusion materials, or a 2.5D scene mesh good within about ±5° of the original camera. Ports [playbanana3](https://github.com/xikhar/playbanana3)'s scene code (MIT, `plugins/depth-to-3d/skills/depth-to-3d/LICENSE-playbanana3`). |
 
@@ -24,7 +24,7 @@ and finish with a short report of what you installed, changed and skipped.
 The agent:
 - **Installs the skills:** the plugins through the `daniel-skills` marketplace on Claude Code, or the skill folders into `~/.codex/skills/` on Codex.
 - **Applies the settings:** it merges them non-destructively.
-- **Writes the instruction lines:** between `<!-- claude-skills:begin/end -->` markers, in `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
+- **Writes the instruction lines,** if a skill needs one: between `<!-- claude-skills:begin/end -->` markers, in `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
 - **Tailors the result to your workspace:** it flags any project rules that conflict, and fixes paths and tools for this machine.
 - **Records the installed version:** in `~/.claude-skills-installed.json`, so the next run can report what changed.
 
@@ -46,7 +46,7 @@ claude plugin install web-guidance@daniel-skills --scope user
 claude plugin install depth-to-3d@daniel-skills --scope user
 ```
 
-`setup/manifest.json` lists the settings and the `CLAUDE.md` line.
+`setup/manifest.json` lists the settings and any instruction lines.
 
 ## License and contributing
 

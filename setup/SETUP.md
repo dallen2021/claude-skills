@@ -62,10 +62,10 @@ Write the manifest's `instructions` for your agent between the markers, in the u
 - **Claude Code:** `~/.claude/CLAUDE.md`.
 - **Codex:** `~/.codex/AGENTS.md`.
 
-Create the file if it's missing. Keep everything outside the markers unchanged.
+Keep everything outside the markers unchanged. When no plugin in the manifest has an instruction line for your agent, remove the markers and what is between them, and delete the file if nothing else is left in it. Otherwise create the file if it's missing.
 
 **A machine set up by hand may already carry a line for a skill outside the markers.** For example, the `lean-usage` usage line on an older install. Don't add the same line a second time:
-- If you find an equivalent line, move it inside the markers, replacing it with the manifest's current wording.
+- If you find an equivalent line, move it inside the markers with the manifest's current wording, or remove it when the manifest has no line for that skill.
 - Say that you did so in the report.
 
 The same applies to settings that are already present with the manifest's values: leave them as they are, and count them as done.
