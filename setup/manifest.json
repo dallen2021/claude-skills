@@ -12,6 +12,9 @@
           "file": "~/.claude/settings.json",
           "merge": {
             "autoCompactWindow": 400000
+          },
+          "remove": {
+            "env.CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
           }
         },
         "codex": {
@@ -21,7 +24,7 @@
         }
       },
       "instructions": {},
-      "note": "No instruction line: agents find it by its description, and Clearboard shows it to the sessions it runs. An older install has a line between the markers: remove it."
+      "note": "No instruction line: agents find it by its description. An older install has a line between the markers: remove it."
     },
     {
       "name": "web-guidance",
