@@ -7,7 +7,7 @@
     {
       "name": "lean-usage",
       "source": "./plugins/lean-usage",
-      "description": "Usage-efficiency rules: model per subagent, fewer subagents, small context, early compaction."
+      "description": "Usage-efficiency rules: subagent models outside Clearboard, when to delegate, small context."
     },
     {
       "name": "web-guidance",
