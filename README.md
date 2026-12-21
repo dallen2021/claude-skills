@@ -23,9 +23,9 @@ and finish with a short report of what you installed, changed and skipped.
 
 The agent:
 - **Installs the skills:** the plugins through the `daniel-skills` marketplace on Claude Code, or the skill folders into `~/.codex/skills/` on Codex.
-- **Applies the settings:** it merges them non-destructively.
+- **Applies the settings:** it merges them into yours, and removes one an earlier version added if you haven't changed it.
 - **Writes the instruction lines,** if a skill needs one: between `<!-- claude-skills:begin/end -->` markers, in `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
-- **Tailors the result to your workspace:** it flags any project rules that conflict, and fixes paths and tools for this machine.
+- **Tailors the result to your workspace:** it flags any project rules that conflict, and reports paths and tools that differ on this machine.
 - **Records the installed version:** in `~/.claude-skills-installed.json`, so the next run can report what changed.
 
 ## Adding a skill

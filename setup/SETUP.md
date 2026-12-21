@@ -10,7 +10,7 @@ These are instructions for a coding agent (Claude Code or Codex), not for a huma
   - In instruction files (`CLAUDE.md`, `AGENTS.md`), only replace the text between this repo's markers (`<!-- claude-skills:begin -->` … `<!-- claude-skills:end -->`). Add the markers only when there is a line to write between them; step 4 says when to remove them.
 - **Ask the user before:**
   - overwriting a setting that already has a different value;
-  - removing anything, except what this repo put there and this guide says to remove: the text between its markers, an old line for one of its skills, and the settings under `remove` in the manifest;
+  - removing anything, except what this repo put there and this guide says to remove: the text between its markers, and the settings under `remove` in the manifest;
   - installing outside the user's home folder.
 - **Never** read, print or copy credentials or tokens (`auth.json`, `.credentials*`, API keys).
 - **Use the user's machine as it is:** the OS, its shell, and the real home and config paths. Don't assume the author's paths.
@@ -53,7 +53,7 @@ Apply the manifest's `settings` for your agent:
 
 Merge the keys under `merge` one by one. If a key already has a different value, show both and ask. If the agent has no equivalent for a setting, skip it and say so; for example, Codex has no `autoCompactWindow`.
 
-Then go through `remove`, the settings an earlier version of this repo added: delete each one that still has the value listed there. If its value is different, the user changed it: leave it, and say so in the report.
+Then go through `remove`, the settings an earlier version of this repo added: delete each one that still has the value listed there, and name it in the report. `env.X` means the key `X` inside `env`: remove only that key. If its value is different, the user changed it: leave it, and say so in the report.
 
 ## 4. Add the instruction lines
 
@@ -61,13 +61,13 @@ Write the manifest's `instructions` for your agent between the markers, in the u
 - **Claude Code:** `~/.claude/CLAUDE.md`.
 - **Codex:** `~/.codex/AGENTS.md`.
 
-Keep everything outside the markers unchanged. When no plugin in the manifest has an instruction line for your agent, remove the markers and what is between them, and delete the file if nothing else is left in it. Otherwise create the file if it's missing.
+Keep everything outside the markers unchanged. When no plugin in the manifest has an instruction line for your agent, remove the markers and what is between them, and delete the file if nothing else is left in it. Quote the removed text in the report, since an older version of this guide let agents write local values there. Otherwise create the file if it's missing.
 
 **A machine set up by hand may already carry a line for a skill outside the markers.** For example, the `lean-usage` usage line on an older install. Don't add the same line a second time:
-- If you find an equivalent line, move it inside the markers with the manifest's current wording, or remove it when the manifest has no line for that skill.
+- If you find an equivalent line, move it inside the markers with the manifest's current wording, or, when the manifest has no line for that skill, show it to the user and ask before removing it. Keep any part of it that is the user's own rule.
 - Say that you did so in the report.
 
-The same applies to settings that are already present with the manifest's values: leave them as they are, and count them as done.
+The same applies to settings that are already present with the values under `merge`: leave them as they are, and count them as done.
 
 ## 5. Tailor it to this workspace
 
